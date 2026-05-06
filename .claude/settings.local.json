@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(timeout 15 npx next dev)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -Last 50)",
+      "PowerShell(npm run *)",
+      "Read(//c/Users/PC/AppData/Local/Temp/claude/C--Users-PC-Documents-GitHub-safespace/68864ed5-da57-4116-ad94-d2b8f77dfd65/tasks/**)",
+      "PowerShell(npx tsc --noEmit)"
+    ]
+  }
+}

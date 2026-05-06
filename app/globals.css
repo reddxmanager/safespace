@@ -1,0 +1,353 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* SafeSpace - TherapyCore / SafeSpaceCore Theme */
+:root {
+  /* Core palette - soft, validating, uncomfortably gentle */
+  --background: oklch(0.975 0.005 85); /* warm cream FAF6EE */
+  --foreground: oklch(0.35 0.02 60); /* warm dark brown */
+  --card: oklch(0.99 0.003 85); /* lighter cream */
+  --card-foreground: oklch(0.35 0.02 60);
+  --popover: oklch(0.99 0.003 85);
+  --popover-foreground: oklch(0.35 0.02 60);
+  
+  /* Sage green primary - soft, therapeutic */
+  --primary: oklch(0.72 0.08 145); /* soft sage #A8C5A8 */
+  --primary-foreground: oklch(0.98 0.005 85);
+  
+  /* Dusty rose secondary */
+  --secondary: oklch(0.85 0.04 20); /* dusty rose #E8C5C5 */
+  --secondary-foreground: oklch(0.35 0.02 60);
+  
+  /* Muted - soft sage tint */
+  --muted: oklch(0.92 0.02 145);
+  --muted-foreground: oklch(0.5 0.03 60);
+  
+  /* Accent - terracotta warmth */
+  --accent: oklch(0.72 0.08 55); /* muted terracotta #C49A85 */
+  --accent-foreground: oklch(0.98 0.005 85);
+  
+  /* No harsh reds - use soft rose for "destructive" */
+  --destructive: oklch(0.75 0.06 20);
+  --destructive-foreground: oklch(0.4 0.04 20);
+  
+  --border: oklch(0.88 0.03 145); /* pale sage border */
+  --input: oklch(0.95 0.01 85);
+  --ring: oklch(0.72 0.08 145);
+  
+  /* Chart colors - all in the wellness palette */
+  --chart-1: oklch(0.72 0.08 145); /* sage */
+  --chart-2: oklch(0.85 0.04 20); /* rose */
+  --chart-3: oklch(0.72 0.08 55); /* terracotta */
+  --chart-4: oklch(0.65 0.06 145); /* deeper sage */
+  --chart-5: oklch(0.78 0.05 20); /* lighter rose */
+  
+  --radius: 1rem; /* 16px rounded corners */
+  
+  /* Sidebar - quiet navigation */
+  --sidebar: oklch(0.98 0.003 85);
+  --sidebar-foreground: oklch(0.45 0.02 60);
+  --sidebar-primary: oklch(0.72 0.08 145);
+  --sidebar-primary-foreground: oklch(0.98 0.005 85);
+  --sidebar-accent: oklch(0.92 0.02 145);
+  --sidebar-accent-foreground: oklch(0.35 0.02 60);
+  --sidebar-border: oklch(0.9 0.02 145);
+  --sidebar-ring: oklch(0.72 0.08 145);
+
+  /* Kindergarten pastels */
+  --pastel-sky: hsl(204 50% 85%);
+  --pastel-butter: hsl(48 90% 88%);
+  --pastel-cotton: hsl(340 65% 88%);
+  --pastel-lavender: hsl(265 35% 85%);
+
+  /* System Comic Sans — no Google Font, no fallback to Inter. */
+  --font-comic: 'Comic Sans MS', 'Comic Sans', 'Marker Felt', cursive;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-pastel-sky: hsl(204 50% 85%);
+  --color-pastel-butter: hsl(48 90% 88%);
+  --color-pastel-cotton: hsl(340 65% 88%);
+  --color-pastel-lavender: hsl(265 35% 85%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply text-foreground;
+    /* Comic Sans is the default body font — wellness/UI text everywhere.
+       Numerical content opts out via .font-num. */
+    font-family: var(--font-comic);
+
+    /* Soft pastel-sky base + tiled SVG of low-opacity clouds and sparkles.
+       The pattern reads as ambient texture, not visual noise. */
+    background-color: hsl(204 55% 94%);
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='%23B0D0E8' opacity='0.18'><ellipse cx='40' cy='50' rx='34' ry='14'/><ellipse cx='38' cy='44' rx='22' ry='10'/><ellipse cx='180' cy='110' rx='38' ry='15'/><ellipse cx='176' cy='102' rx='24' ry='10'/><ellipse cx='100' cy='200' rx='32' ry='13'/><ellipse cx='98' cy='194' rx='20' ry='9'/></g><g fill='%23E8C5C5' opacity='0.22'><circle cx='210' cy='32' r='2.5'/><circle cx='28' cy='176' r='2.5'/><circle cx='132' cy='128' r='2'/><circle cx='216' cy='208' r='2'/></g><g fill='%23F0E1A6' opacity='0.18'><circle cx='72' cy='118' r='3'/><circle cx='160' cy='40' r='2.5'/><circle cx='12' cy='80' r='2'/></g></svg>");
+    background-repeat: repeat;
+    background-attachment: fixed;
+  }
+}
+
+/* Aesthetic pivot utilities — inside @layer so Tailwind respects them */
+@layer utilities {
+  /* Comic Sans for wellness branding moments — references :root --font-comic */
+  .font-comic {
+    font-family: var(--font-comic);
+  }
+
+  /* Numeric carve-out: digits render in Inter for legibility (timers, counts). */
+  .font-num {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  /* Cloud-card treatment — lumpy hand-drawn silhouette */
+  .cloud-card {
+    border-radius: 32px 28px 36px 30px / 30px 34px 28px 32px;
+  }
+
+  /* Smaller cloud-card for nested items (modal conversation log) */
+  .cloud-card-sm {
+    border-radius: 22px 18px 24px 20px / 20px 24px 18px 22px;
+  }
+
+  /* Puffy button treatment — pumped: bigger inset highlight, pronounced shadow,
+     lifts more on hover. Marshmallow you could press in. */
+  .btn-puffy {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.04),
+      0 6px 16px rgba(168, 197, 168, 0.38),
+      0 2px 4px rgba(168, 197, 168, 0.2);
+    transition: all 0.2s ease;
+  }
+
+  /* Mic marshmallow — bigger version with an idle pulsing glow. */
+  .btn-mic-marshmallow {
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.05),
+      0 10px 28px rgba(168, 197, 168, 0.5),
+      0 4px 10px rgba(168, 197, 168, 0.3);
+    transition: all 0.2s ease;
+    animation: mic-glow 2.4s ease-in-out infinite;
+  }
+
+  /* Sky-tinted overlay for the compose modal backdrop. Replaces the dark scrim. */
+  .modal-backdrop-sky {
+    background-color: hsl(204 60% 80% / 0.55);
+  }
+
+  /* Active tab chip — sage pill for Active/Healing tabs */
+  .tab-pill-active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: 9999px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 2px 6px rgba(168, 197, 168, 0.3);
+  }
+}
+
+/* Puffy hover/active must be outside @layer for pseudo-class specificity */
+.btn-puffy:hover:not(:disabled) {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.04),
+    0 10px 22px rgba(168, 197, 168, 0.5),
+    0 3px 6px rgba(168, 197, 168, 0.25);
+  transform: translateY(-2px);
+}
+.btn-puffy:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 3px 8px rgba(168, 197, 168, 0.35);
+}
+
+.btn-mic-marshmallow:hover:not(:disabled) {
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.05),
+    0 14px 32px rgba(168, 197, 168, 0.55),
+    0 5px 12px rgba(168, 197, 168, 0.35);
+  transform: translateY(-2px);
+}
+.btn-mic-marshmallow:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.06),
+    0 6px 14px rgba(168, 197, 168, 0.4);
+}
+
+@keyframes mic-glow {
+  0%, 100% {
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.05),
+      0 10px 28px rgba(168, 197, 168, 0.5),
+      0 4px 10px rgba(168, 197, 168, 0.3);
+  }
+  50% {
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.65),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.05),
+      0 14px 36px rgba(168, 197, 168, 0.62),
+      0 5px 14px rgba(168, 197, 168, 0.4);
+  }
+}
+
+/* SafeSpace custom animations - slow and breathable */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-breathe {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.5s ease-out forwards;
+}
+
+/* Sage glow pulse — fired on a replica card when a trending-wound CTA points at it. */
+@keyframes sage-card-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 197, 168, 0); }
+  30% { box-shadow: 0 0 0 6px rgba(168, 197, 168, 0.55), 0 0 28px rgba(168, 197, 168, 0.45); }
+  70% { box-shadow: 0 0 0 4px rgba(168, 197, 168, 0.35), 0 0 20px rgba(168, 197, 168, 0.3); }
+}
+.replica-card-pulse {
+  animation: sage-card-pulse 2s ease-out;
+}
+
+/* Victoria intro tour effects */
+
+/* Hide the home avatar during tour */
+.victoria-avatar-hidden {
+  opacity: 0 !important;
+  transition: opacity 0.4s ease;
+}
+
+/* Search bar spotlight */
+.victoria-spotlight {
+  box-shadow: 0 0 0 3px oklch(0.72 0.08 145 / 0.5), 0 0 24px oklch(0.72 0.08 145 / 0.35) !important;
+  animation: victoria-glow-pulse 1.5s ease-in-out infinite;
+  position: relative;
+  z-index: 75;
+}
+
+/* Victoria card glow */
+.victoria-card-glow {
+  box-shadow: 0 0 0 2px oklch(0.72 0.08 145 / 0.4), 0 0 16px oklch(0.72 0.08 145 / 0.25) !important;
+  animation: victoria-glow-pulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 75;
+}
+
+@keyframes victoria-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px oklch(0.72 0.08 145 / 0.5), 0 0 20px oklch(0.72 0.08 145 / 0.3); }
+  50% { box-shadow: 0 0 0 4px oklch(0.72 0.08 145 / 0.6), 0 0 28px oklch(0.72 0.08 145 / 0.4); }
+}
+
+/* Caption card — frosted sage container */
+.victoria-caption-card {
+  background: rgba(168, 197, 168, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 24px 32px;
+  box-shadow: 0 8px 32px rgba(168, 197, 168, 0.25), 0 2px 8px rgba(168, 197, 168, 0.12);
+}
+
+/* Traveling avatar container */
+.victoria-avatar-container {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(120, 150, 120, 0.35);
+}
+
+/* Placeholder sits behind avatar — always rendered, visible through when avatar opacity is 0 */
+.victoria-away-placeholder {
+  z-index: 0;
+}
+
+.victoria-avatar-home {
+  position: relative;
+  z-index: 1;
+}
